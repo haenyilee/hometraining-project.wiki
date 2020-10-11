@@ -1,0 +1,147 @@
+---
+sort: 1
+--- 
+
+# 함께 도전해요
+
+## 기능
+1. 도전 목록
+2. 새 도전 만들기
+3. 도전 상세페이지
+4. 도전 수정하기
+5. 도전 삭제하기
+6. 도전 마이페이지
+
+## DB 설계
+
+### 1. 회원 테이블
+
+```oracle
+CREATE TABLE home_user
+(
+	id       VARCHAR2(300) NOT NULL,
+	pwd      VARCHAR2(200) NOT NULL,
+	name     VARCHAR2(200) NOT NULL,
+	email    VARCHAR2(300),
+	gender   VARCHAR2(200) NOT NULL,
+	birthday DATE,
+	phone    VARCHAR2(300) NOT NULL,
+	address  VARCHAR2(500) NOT NULL,
+	admin    VARCHAR2(200) NOT NULL,
+	hit      NUMBER,
+	home_level    VARCHAR2(300),
+	CONSTRAINT PK_home_user PRIMARY KEY(id)
+);
+
+INSERT INTO home_user VALUES(
+    'haenyi',
+    '1234',
+    '이해니',
+    'nee1202@naver.com',
+    '여자',
+    '1993-12-02',
+    '010-2121-7514',
+    '경기도 고양시 덕양구',
+    'N',
+    0,
+    '초보'
+);
+
+INSERT INTO home_user VALUES(
+    'participant',
+    '1234',
+    '참가자',
+    'nee1993@daum.com',
+    '여자',
+    '1993-12-02',
+    '010-2121-7514',
+    '경기도 고양시 덕양구',
+    'N',
+    0,
+    '초보'
+);
+
+```
+
+### 2. 도전 테이블
+
+```oracle
+drop table Challenge;
+CREATE TABLE Challenge
+(
+	Challenge_no NUMBER        NOT NULL,
+	cate         VARCHAR2(500) NOT NULL,
+	start_day    DATE          NOT NULL,
+	title        VARCHAR2(500) NOT NULL,
+	limit        NUMBER        NOT NULL,
+	poster       VARCHAR2(500),
+	content      VARCHAR2(500),
+	id_leader    VARCHAR2(300) NOT NULL,
+	CONSTRAINT PK_Challenge  PRIMARY KEY (Challenge_no)
+);
+
+ALTER TABLE Challenge 
+	ADD CONSTRAINT FK_User_TO_Challenge
+		FOREIGN KEY (id_leader)
+		REFERENCES home_user  (id);
+
+ALTER TABLE challenge ADD end_day DATE;
+
+CREATE SEQUENCE challenge_no_seq INCREMENT BY 1 START WITH 10000;
+COMMIT;
+
+INSERT INTO challenge 
+VALUES(
+1,'
+food',
+'2020-10-05',
+'저탄고지 식단 도전',
+'30',
+'https://lh3.googleusercontent.com/proxy/TSs5eYZGwdhsBOurf1892oXEmS1W9QgG_aYG9pJlYD4Gz3eQKHCHF2hqFIeIyegqlUoPC_qtYwPFZE0rQ-dwSa7VA8ulZwd5OLMhZWo2Z3OnMo88n9syA1eUp0i4',
+'저탄고지 식단 함께 도전해요!',
+'haenyi',
+'2020-10-10'
+);
+```
+
+### 3. 도전 참여자 테이블
+
+```oracle
+CREATE TABLE Challenge_Participation
+(
+	Challenge_no NUMBER        NOT NULL,
+	Challenge_id VARCHAR2(500) NOT NULL,
+	CONSTRAINT PK_Chaalenge_Participation  PRIMARY KEY (Challenge_id)
+);
+ALTER TABLE Challenge_Participation
+	ADD CONSTRAINT FK_TO_Challenge
+		FOREIGN KEY (Challenge_no)
+		REFERENCES Challenge  (Challenge_no);
+```
+
+### 4. 도전 인증 테이블
+
+```oracle
+CREATE TABLE Challenge_Certified
+(
+	Challenge_no NUMBER        NOT NULL,
+	poster       VARCHAR2(500),
+	Certified_date         DATE         ,
+	Certified_check        VARCHAR2(500),
+	Certified_no NUMBER        NOT NULL,
+	CONSTRAINT PK_Challenge_Certified PRIMARY KEY (Certified_no)
+);
+ALTER TABLE Challenge_Certified
+	ADD CONSTRAINT FK_Challenge_TO_Challenge
+		FOREIGN KEY (Challenge_no)
+		REFERENCES Challenge  (Challenge_no);
+```
+
+
+
+
+
+
+
+
+
