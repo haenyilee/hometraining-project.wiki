@@ -109,8 +109,9 @@ ALTER TABLE Challenge
 		REFERENCES home_user  (id);
 
 ALTER TABLE challenge ADD end_day DATE;
+ALTER TABLE challenge ADD regdate DATE DEFAULT SYSDATE;
 
-CREATE SEQUENCE challenge_no_seq INCREMENT BY 1 START WITH 10000;
+CREATE SEQUENCE challenge_no_seq INCREMENT BY 1 START WITH 1;
 COMMIT;
 
 INSERT INTO challenge 
