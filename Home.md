@@ -141,6 +141,9 @@ ALTER TABLE Challenge_Participation
 	ADD CONSTRAINT FK_TO_Challenge
 		FOREIGN KEY (Challenge_no)
 		REFERENCES Challenge  (Challenge_no);
+
+ALTER TABLE Challenge_Participation ADD regdate DATE;
+COMMIT;
 ```
 
 ### 4. 도전 인증 테이블
