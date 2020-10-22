@@ -8,8 +8,8 @@ sort: 1
 ## 기능별 구현 현황
 ### 1. 도전 목록
 - [ ] 사진 출력하기
-- [ ] 페이지 나누기
-  - page null값일때 1페이지로 안넘어감
+- [x] 페이지 나누기
+  - [x] page null값일때 1페이지로 안넘어감
 - [ ] 카테고리 나누기
 
 
@@ -115,6 +115,7 @@ ALTER TABLE Challenge
 
 ALTER TABLE challenge ADD end_day DATE;
 ALTER TABLE challenge ADD regdate DATE DEFAULT SYSDATE;
+ALTER TABLE challenge ADD period NUMBER;
 
 CREATE SEQUENCE challenge_no_seq INCREMENT BY 1 START WITH 1;
 COMMIT;
