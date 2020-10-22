@@ -20,7 +20,9 @@ sort: 1
 - [x] 템플릿 선정
 - [ ] 도전 종료일이 min값이 도전 시작일이 되도록 하기
 - [ ] SYSDATE가 하루전 날짜로 들어감 (보류 : 10/22는 잘 넘어감)
-- [ ] 오라클 컬럼에는 start_day로 되어 있고, mapper랑 model에서는 db_start_day로 넣었는데 값이 insert되는 이유가 궁금함!
+- [x] 오라클 컬럼에는 start_day로 되어 있고, mapper랑 model에서는 db_start_day로 넣었는데 값이 insert되는 이유가 궁금함!
+  - Mybatis가 mapper 문장에서  #{db_start_day}부분과 vo에서 db_start_day를 매칭한 뒤,
+  - 기존 insert쿼리문장이 값 순서대로 작성하면 컬럼에 맞게 삽입되기 때문에 parameterType과 컬럼명이 일치하지 않아도 값이 들어가게 되는 것임
 
 
 ### 3. 도전 상세페이지
